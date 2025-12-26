@@ -2,29 +2,40 @@ Bootstrap: docker
 From: python:3.9-slim
 
 %post
-    # 1. Update Linux and install system tools (ffmpeg is crucial for audio)
+    # 1. Update Linux and install system tools
+    # ffmpeg is required for audio processing
     apt-get update && apt-get install -y \
     ffmpeg \
     git \
     wget \
     vim
 
-    # 2. Upgrade pip
+    # 2. Upgrade pip to avoid installation errors
     pip install --upgrade pip
 
-    # 3. Install the AI Libraries (The same ones you used in Colab)
+    # 3. Install AI & Data Libraries
+    # installing openai-whisper from source is often safer for updates
     pip install openai-whisper
-    pip install yt-dlp
     pip install pandas
+    pip install yt-dlp
 
     # 4. Clean up to keep the container small
     apt-get clean
 
+%environment
+    # Set environment variables if needed
+    export LC_ALL=C
+
 %labels
     Author YourName
     Version v1.0
-    Purpose "Red Hen Lab GSoC 2026: Container for Audio Transcription using Whisper"
+    Purpose "Red Hen Lab GSoC 2026: Multimodal Audio Pipeline"
 
 %help
-    This container runs OpenAI Whisper to transcribe video files.
-    Usage: singularity exec whisper.sif whisper audio.mp3 --model base
+    This container runs the OpenAI Whisper pipeline.
+    
+    Build command:
+        sudo singularity build whisper.sif whisper.def
+        
+    Run command:
+        singularity exec whisper.sif python3 pipeline.py video.mp4
