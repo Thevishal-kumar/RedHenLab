@@ -1,7 +1,7 @@
 # Red Hen Lab GSoC 2026: Multimodal Audio Pipeline
 
-**Author:** [Your Name]  
-**University:** Birla Institute of Technology Mesra, Patna
+**Author:** Vishal Kumar Singh 
+**University:** Birla Institute of Technology Mesra
 
 ## 📖 Project Overview
 This repository contains a **Singularity Container Definition** and a **Python Processing Pipeline** designed to automate the ingestion of news video data for Red Hen Lab.

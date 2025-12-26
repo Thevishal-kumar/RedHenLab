@@ -27,7 +27,7 @@ From: python:3.9-slim
     export LC_ALL=C
 
 %labels
-    Author YourName
+    Author Vishal Kumar Singh
     Version v1.0
     Purpose "Red Hen Lab GSoC 2026: Multimodal Audio Pipeline"
 
